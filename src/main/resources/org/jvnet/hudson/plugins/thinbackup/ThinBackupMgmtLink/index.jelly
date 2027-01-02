@@ -18,32 +18,25 @@
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout"
   xmlns:t="/lib/hudson" xmlns:f="/lib/form">
-  <l:layout permission="${app.ADMINISTER}" title="${it.displayName}">
-    <st:include it="${app}" page="sidepanel.jelly"/>
-    <l:main-panel>
-      <h1>
-        ${it.displayName}
-      </h1>
-      <p class="jdl-paragraph">
-        ${%backup_settings_moved}
-      </p>
-      <div class="jenkins-buttons-row jenkins-!-padding-3">
-        <f:form method="POST" action="backupManual">
-          <button class="jenkins-button" tooltip="${%backup_manual_tooltip}" >
-            <l:icon src="symbol-cloud-download-outline plugin-ionicons-api"/>
-            ${%backup_now}
-          </button>
-        </f:form>
+  <l:settings-subpage permission="${app.ADMINISTER}">
+    <p class="jdl-paragraph">
+      ${%backup_settings_moved}
+    </p>
+    <div class="jenkins-buttons-row jenkins-!-padding-3">
+      <f:form method="POST" action="backupManual">
+        <button class="jenkins-button" tooltip="${%backup_manual_tooltip}" >
+          <l:icon src="symbol-cloud-download-outline plugin-ionicons-api"/>
+          ${%backup_now}
+        </button>
+      </f:form>
 
-        <a href="restoreOptions" style="text-decoration: none;">
-          <button class="jenkins-button" tooltip="${%restore_options_tooltip}">
-            <l:icon src="symbol-cloud-upload-outline plugin-ionicons-api"/>
-            ${%restore}
-          </button>
-        </a>
+      <a href="restoreOptions" style="text-decoration: none;">
+        <button class="jenkins-button" tooltip="${%restore_options_tooltip}">
+          <l:icon src="symbol-cloud-upload-outline plugin-ionicons-api"/>
+          ${%restore}
+        </button>
+      </a>
 
-      </div>
-
-    </l:main-panel>
-  </l:layout>
+    </div>
+  </l:settings-subpage>
 </j:jelly>
